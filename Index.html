@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I have a question...</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffeef2;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        #container {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 80%;
+        }
+
+        h1 { color: #d63384; margin-bottom: 20px; }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        #yesBtn { background-color: #ff4d6d; color: white; }
+        #noBtn { background-color: #adb5bd; color: white; }
+
+        .hidden { display: none; }
+
+        /* Heart Animation */
+        .heart {
+            position: fixed;
+            color: #ff4d6d;
+            font-size: 20px;
+            user-select: none;
+            z-index: 1000;
+            animation: float 3s linear forwards;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <div id="askSection">
+            <h1 id="questionText">Will you be my Valentine? ❤️</h1>
+            <div class="buttons">
+                <button id="yesBtn" onclick="celebrate()">Yes</button>
+                <button id="noBtn" onclick="handleNo()">No</button>
+            </div>
+        </div>
+
+        <div id="celebrateSection" class="hidden">
+            <h1>I knew it! 😍</h1>
+            <p style="font-size: 24px;">Happy Moments Ahead! ✨</p>
+            <div style="font-size: 50px;">💖🌸🍭🥂</div>
+        </div>
+    </div>
+
+    <script>
+        let noCount = 0;
+        const noTexts = [
+            "Are you sure?",
+            "You will regret this later...",
+            "Think again! 🥺",
+            "Are you absolutely certain?",
+            "Give it another thought!",
+            "Surely not?",
+            "You're breaking my heart 💔",
+            "I'll be very sad...",
+            "Okay, now you're just being mean!",
+            "Just press Yes already!"
+        ];
+
+        function handleNo() {
+            const noBtn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+            const questionText = document.getElementById('questionText');
+
+            // Change No button text
+            noBtn.innerText = noTexts[Math.min(noCount, noTexts.length - 1)];
+            
+            // Make Yes button bigger
+            let currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+            yesBtn.style.fontSize = (currentSize + 15) + 'px';
+            yesBtn.style.padding = (currentSize + 10) + 'px ' + (currentSize + 25) + 'px';
+
+            noCount++;
+            
+            // After many attempts, the No button hides or becomes the Yes button
+            if(noCount > 8) {
+                noBtn.style.display = 'none';
+            }
+        }
+
+        function celebrate() {
+            document.getElementById('askSection').classList.add('hidden');
+            document.getElementById('celebrateSection').classList.remove('hidden');
+            document.body.style.backgroundColor = "#ffc8dd";
+            
+            // Create hearts
+            setInterval(createHeart, 150);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => { heart.remove(); }, 3000);
+        }
+    </script>
+</body>
+</html>
